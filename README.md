@@ -59,8 +59,8 @@ npx --yes github:ElazAzel/video-montage codex studio
 
 ```sh
 f="$(mktemp)" &&
-curl -fsSL https://raw.githubusercontent.com/ElazAzel/video-montage/da05460efc771352f591f1d850154f39b9799ba0/install.sh -o "$f" &&
-echo "e799c5f1ffcd5ff1819b6f6c2be7456d0b377a7452e16a37624558588f699337  $f" | shasum -a 256 -c - &&
+curl -fsSL https://raw.githubusercontent.com/ElazAzel/video-montage/d58a8bbe1f5cb6e62c7f7685579a61825aa996e1/install.sh -o "$f" &&
+echo "c6e669b60dc840dc1a010eb605a2ad2adad225fc5b7d9ba2b128c4278f5769bf  $f" | shasum -a 256 -c - &&
 /bin/bash "$f" codex
 ```
 
@@ -68,8 +68,8 @@ echo "e799c5f1ffcd5ff1819b6f6c2be7456d0b377a7452e16a37624558588f699337  $f" | sh
 
 ```powershell
 $f = Join-Path $env:TEMP ("video-montage-" + [guid]::NewGuid() + ".cmd")
-curl.exe -fsSL https://raw.githubusercontent.com/ElazAzel/video-montage/da05460efc771352f591f1d850154f39b9799ba0/install.cmd -o $f
-if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath $f).Hash -ne '92622978d8c5b496cf0cf29514be0b891581bb66675b3788316d3bb9ad87b651') { throw "Installer checksum failed" }
+curl.exe -fsSL https://raw.githubusercontent.com/ElazAzel/video-montage/d58a8bbe1f5cb6e62c7f7685579a61825aa996e1/install.cmd -o $f
+if ($LASTEXITCODE -ne 0 -or (Get-FileHash -LiteralPath $f).Hash -ne 'ab8347c30a4d93b4c69e1b3c95d94a01f8f870177d9e7a873d2b2b03ad42edee') { throw "Installer checksum failed" }
 & $f codex
 ```
 
