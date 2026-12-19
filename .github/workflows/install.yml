@@ -1,0 +1,25 @@
+name: Install from release
+on: [push, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  install:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-15, macos-15-intel, windows-2025]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - if: runner.os == 'macOS'
+        run: /bin/bash install.sh cursor
+      - if: runner.os == 'Windows'
+        shell: cmd
+        run: call install.cmd cursor
+      - name: Test repeat installation and agent configuration
+        run: |
+          npx --yes github:ElazAzel/video-montage cursor
+          node verify.cjs
