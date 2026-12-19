@@ -28,6 +28,9 @@ require('node:readline').createInterface({input:server.stdout}).on('line',line=>
   if (msg.id === 2) {
     const start=JSON.parse(msg.result.content[0].text);
     assert(start.ready && start.modules.local && !start.modules.api);
+    assert.equal(start.studio.templates.length,7);
+    assert.equal(start.studio.guides.length,6);
+    assert(start.studio.ready);
     clearTimeout(timeout);
     server.stdin.end();
     console.log('Verified local MCP from public release',info.platform,info.arch);

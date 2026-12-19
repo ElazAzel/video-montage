@@ -21,5 +21,5 @@ jobs:
         run: call install.cmd cursor
       - name: Test repeat installation and agent configuration
         run: |
-          npx --yes github:ElazAzel/video-montage cursor
+          npx --yes github:ElazAzel/video-montage cursor studio
           node verify.cjs
