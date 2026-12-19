@@ -1,0 +1,17 @@
+{
+  "name": "video-montage-installer",
+  "version": "0.7.1",
+  "private": true,
+  "description": "Install Video Montage locally on macOS and Windows",
+  "bin": {
+    "video-montage": "install.cjs"
+  },
+  "files": [
+    "install.cjs",
+    "install.sh",
+    "install.cmd",
+    "SHA256SUMS",
+    "SKILL.md"
+  ],
+  "license": "UNLICENSED"
+}
