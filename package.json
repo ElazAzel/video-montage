@@ -1,6 +1,6 @@
 {
   "name": "video-montage-installer",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "private": true,
   "description": "Install Video Montage locally on macOS and Windows",
   "bin": {

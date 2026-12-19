@@ -5,17 +5,17 @@ case "${1:-setup}" in codex|claude|cursor|claude-desktop|setup) client=${1:-setu
 umask 077
 if [ "$(sysctl -in hw.optional.arm64 2>/dev/null || true)" = 1 ] || [ "$(uname -m)" = arm64 ]; then
   arch=arm64
-  sha=b83e7fbb568c9bbddf0a61c74a88a754ee52ef90efe8f026be4fb30b2bbd10bd
+  sha=6efbf5acd0fb12a5b5749745ebea278853b0700d10f86c196e0ba59ebb9583d7
   encoder=a90e3db6a3fd35f6074b013f948b1aa45b31c6375489d39e572bea3f18336584
   probe=bb2db6f5d8cef919da12fbf592119a987202a8c060a886f3cab091f9cab90b64
 else
   [ "$(uname -m)" = x86_64 ] || exit 2
   arch=x64
-  sha=236f113ca340b661c5359ba7d0e54678c16d7a16a4aeea9076d036d3fa3ee723
+  sha=18ce0b9fe50b14ef76e56ccd24c4ac70f2ee14212c178b3f11d4829f937dfc96
   encoder=ebdddc936f61e14049a2d4b549a412b8a40deeff6540e58a9f2a2da9e6b18894
   probe=fa3add0ce901f7241abe0dfc0155d958fc834aca3f8ce61f87cc712ae669c1e0
 fi
-release=v0.7.1
+release=v0.8.0
 root="$HOME/.video-montage"
 dir="$root/$release-$arch"
 mkdir -p "$root"
@@ -49,4 +49,5 @@ if ! ./node run.cjs setup > setup.log 2>&1; then
 fi
 echo "Installed: $dir"
 cat setup.log
+if [ "${2:-}" = studio ]; then ./node run.cjs studio-setup; fi
 if [ "$client" != setup ]; then ./node run.cjs connect "$client"; fi
