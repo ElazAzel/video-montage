@@ -5,17 +5,17 @@ case "${1:-setup}" in codex|claude|cursor|claude-desktop|setup) client=${1:-setu
 umask 077
 if [ "$(sysctl -in hw.optional.arm64 2>/dev/null || true)" = 1 ] || [ "$(uname -m)" = arm64 ]; then
   arch=arm64
-  sha=75cc184a8de890a7580edaf75d697a4a697f3f34f963ebbc86c47f8721d21270
+  sha=800768762bc9358780e9ec6ffab5509f9fd4fee1046aa0951f38ab1282dd6571
   encoder=a90e3db6a3fd35f6074b013f948b1aa45b31c6375489d39e572bea3f18336584
   probe=bb2db6f5d8cef919da12fbf592119a987202a8c060a886f3cab091f9cab90b64
 else
   [ "$(uname -m)" = x86_64 ] || exit 2
   arch=x64
-  sha=c00097c7485a8f29d7aaf8c25bc465ddf4ffd08c9cac42c87a8bc031ece80a1f
+  sha=dc65bcb55a1bc38afdcdf70cb0d32d76005274ab597b2b3fb431002a8d4048a0
   encoder=ebdddc936f61e14049a2d4b549a412b8a40deeff6540e58a9f2a2da9e6b18894
   probe=fa3add0ce901f7241abe0dfc0155d958fc834aca3f8ce61f87cc712ae669c1e0
 fi
-release=v0.8.1
+release=v0.8.2
 root="$HOME/.video-montage"
 dir="$root/$release-$arch"
 mkdir -p "$root"

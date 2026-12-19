@@ -2,14 +2,14 @@
 setlocal EnableExtensions DisableDelayedExpansion
 set "client=%~1"
 if not defined client set "client=setup"
-set "release=v0.8.1"
+set "release=v0.8.2"
 set "root=%USERPROFILE%\.video-montage"
 set "dir=%root%\%release%-x64"
 set "base=https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1"
 if exist "%dir%\run.cjs" goto setup
 set "stage=%root%\.install-%RANDOM%-%RANDOM%"
 mkdir "%stage%\app" || exit /b 1
-call :fetch "https://github.com/ElazAzel/video-montage/releases/download/%release%/video-montage-windows-x64.zip" "%stage%\package.zip" "26c0fb51adbd6a573ced09bc8014dea8dc4bdf219445392618a9852d95ac22dd" || exit /b 1
+call :fetch "https://github.com/ElazAzel/video-montage/releases/download/%release%/video-montage-windows-x64.zip" "%stage%\package.zip" "6f469cb8b6bacd28171bec74740f789e1aba2059ccf9494441c8cf4176e99e1b" || exit /b 1
 tar.exe -xf "%stage%\package.zip" -C "%stage%\app" || exit /b 1
 move "%stage%\app" "%dir%" >nul || exit /b 1
 del "%stage%\package.zip"
